@@ -1,0 +1,1016 @@
+{
+  "meta": {
+    "title": "那几天，有我",
+    "subtitle": "Some Days, With You",
+    "version": "1.0",
+    "start": "ch1_01",
+    "chapters": [
+      { "id": 1, "title": "第一章 · 清晨的电话", "subtitle": "雨还没停，消息先到了" },
+      { "id": 2, "title": "第二章 · 厨房的姜茶", "subtitle": "第一次为你下厨，手有点抖" },
+      { "id": 3, "title": "第三章 · 便利店与暖宝宝", "subtitle": "货架前，认真做一次功课" },
+      { "id": 4, "title": "第四章 · 沙发上的陪伴", "subtitle": "雨声很长，陪你把时间熬慢" },
+      { "id": 5, "title": "第五章 · 傍晚的约定", "subtitle": "那几天，有我" }
+    ]
+  },
+  "stats": {
+    "care": { "label": "关心值", "initial": 0 },
+    "trust": { "label": "信任值", "initial": 0 }
+  },
+  "endings": {
+    "end_gentle": {
+      "title": "满分男友 · 温柔守护",
+      "cg": "cg_ending_1",
+      "desc": "从清晨那条消息到傍晚的晚霞，你把每一件小事都放在了心上。她靠在你肩头，知道那几天再也不用一个人熬。"
+    },
+    "end_sincere": {
+      "title": "笨拙但真诚",
+      "cg": "cg_ending_2",
+      "desc": "姜切得歪歪扭扭，糖也放多了，可她笑着说比昨天好喝。不完美的照顾，也是认真爱人的样子。"
+    },
+    "end_learning": {
+      "title": "渐入佳境",
+      "cg": "cg_ending_3",
+      "desc": "这一天的照顾还有些生涩，但你开始把「经期照顾小贴士」一条条记进备忘录。下一次，会更好。"
+    },
+    "end_chaos": {
+      "title": "手忙脚乱",
+      "cg": "cg_ending_4",
+      "desc": "姜茶煮糊了，暖宝宝贴反了，你抱着毯子在客厅打转。她被你逗笑——至少今天，你没有缺席。"
+    }
+  },
+  "nodes": {
+    "ch1_01": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_bedroom_boy",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "清晨的雨声里，手机在床头轻轻震了一下。林小满迷迷糊糊地摸过来，屏幕亮着。",
+      "sfx": "sfx_phone",
+      "bgm": "bgm_daily",
+      "next": "ch1_02"
+    },
+    "ch1_02": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_bedroom_boy",
+      "speaker": "晴晴",
+      "portrait": null,
+      "text": "「今天肚子好疼……不想麻烦你，就是有点难受。」",
+      "next": "ch1_03"
+    },
+    "ch1_03": {
+      "chapter": 1,
+      "type": "choice",
+      "bg": "bg_bedroom_boy",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "屏幕亮着，你要怎么回她？",
+      "choices": [
+        { "text": "先问清楚她疼在哪、严不严重", "next": "ch1_04a", "effects": { "care": 7, "trust": 5 } },
+        { "text": "直接说：等我，我马上过来", "next": "ch1_04b", "effects": { "care": 4, "trust": 2 } },
+        { "text": "回一句：多喝热水，早点休息", "next": "ch1_04c", "effects": { "care": -5, "trust": -4 } }
+      ]
+    },
+    "ch1_04a": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_bedroom_boy",
+      "speaker": "小满",
+      "portrait": "boy_worry",
+      "text": "先别急，是哪种疼？有没有发烧或者别的不舒服？",
+      "next": "ch1_05"
+    },
+    "ch1_04b": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_bedroom_boy",
+      "speaker": "小满",
+      "portrait": "boy_normal",
+      "text": "等我，我马上过来。",
+      "next": "ch1_05"
+    },
+    "ch1_04c": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_bedroom_boy",
+      "speaker": "小满",
+      "portrait": "boy_normal",
+      "text": "多喝热水，早点休息。",
+      "next": "ch1_05"
+    },
+    "ch1_05": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_bedroom_boy",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "他换好衣服，抓起背包，走到门口又停下，回头看了一眼桌上的东西。",
+      "next": "ch1_06"
+    },
+    "ch1_06": {
+      "chapter": 1,
+      "type": "choice",
+      "bg": "bg_bedroom_boy",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "出门前，你决定带点什么？",
+      "choices": [
+        {
+          "text": "保温杯灌满温水，再带上伞和外套",
+          "next": "ch1_07",
+          "effects": { "care": 7, "trust": 4 },
+          "reply": "保温杯、伞、外套，一样没落下。"
+        },
+        {
+          "text": "手机钱包一拿，拔腿就走",
+          "next": "ch1_07",
+          "effects": { "care": 1, "trust": 0 },
+          "reply": "他抓起手机和钥匙就冲出了门。"
+        },
+        {
+          "text": "先把这局游戏打完再说",
+          "next": "ch1_07",
+          "effects": { "care": -6, "trust": -5 },
+          "reply": "一局打完，他才慌慌张张地出门。"
+        }
+      ]
+    },
+    "ch1_07": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_street_morning",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "雨刚停，路面湿亮，积水映着灰白的天。小满撑着伞，快步走过街角。",
+      "sfx": "sfx_door",
+      "next": "ch1_08"
+    },
+    "ch1_08": {
+      "chapter": 1,
+      "type": "choice",
+      "bg": "bg_street_morning",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "路过早餐摊，要不要停下？",
+      "choices": [
+        {
+          "text": "买一份热粥和热豆浆带上",
+          "next": "ch1_09",
+          "effects": { "care": 6, "trust": 4 },
+          "reply": "热粥捧在手里，暖暖的。"
+        },
+        {
+          "text": "她大概没胃口，先赶路",
+          "next": "ch1_09",
+          "effects": { "care": 2, "trust": 1 },
+          "reply": "他加快脚步，没在摊位前停留。"
+        },
+        {
+          "text": "顺手买两杯冰可乐",
+          "next": "ch1_09",
+          "effects": { "care": -5, "trust": -3 },
+          "reply": "冰可乐在袋子里沁出凉意。"
+        }
+      ]
+    },
+    "ch1_09": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_bedroom_girl",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "门开了，晴晴裹着厚毯子站在门后，脸色有些发白，头发随意地扎着。",
+      "sfx": "sfx_door",
+      "bgm": "bgm_warm",
+      "next": "ch1_10"
+    },
+    "ch1_10": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_bedroom_girl",
+      "speaker": "晴晴",
+      "portrait": "girl_pain",
+      "text": "你怎么真的来了……外面还下着雨。",
+      "next": "ch1_11"
+    },
+    "ch1_11": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_bedroom_girl",
+      "speaker": "小满",
+      "portrait": "boy_worry",
+      "text": "先回床上躺着，今天交给我。",
+      "next": "ch2_01"
+    },
+
+    "ch2_01": {
+      "chapter": 2,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "厨房里，小满系上围裙，对着一袋红糖和一块姜发呆。他平时只煮过泡面。",
+      "bgm": "bgm_warm",
+      "next": "ch2_02"
+    },
+    "ch2_02": {
+      "chapter": 2,
+      "type": "choice",
+      "bg": "bg_kitchen",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "第一次煮红糖姜茶，你打算怎么做？",
+      "choices": [
+        { "text": "先查一下做法和注意事项", "next": "ch2_03a", "effects": { "care": 7, "trust": 5 } },
+        { "text": "凭感觉来，红糖姜片一起下锅", "next": "ch2_03b", "effects": { "care": 3, "trust": 1 } },
+        { "text": "多放点糖，越甜越好喝", "next": "ch2_03c", "effects": { "care": -3, "trust": -2 } }
+      ]
+    },
+    "ch2_03a": {
+      "chapter": 2,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "小满",
+      "portrait": "boy_normal",
+      "text": "姜切片，水开后小火煮十分钟，再放红糖。",
+      "next": "ch2_04"
+    },
+    "ch2_03b": {
+      "chapter": 2,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "小满",
+      "portrait": "boy_normal",
+      "text": "应该……差不多就行吧？",
+      "next": "ch2_04"
+    },
+    "ch2_03c": {
+      "chapter": 2,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "小满",
+      "portrait": "boy_smile",
+      "text": "甜一点，她应该会喜欢。",
+      "next": "ch2_04"
+    },
+    "ch2_04": {
+      "chapter": 2,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "锅里的水咕嘟咕嘟响，姜的辛香慢慢漫开，玻璃窗上蒙了一层薄薄的白雾。",
+      "sfx": "sfx_kettle",
+      "next": "ch2_05"
+    },
+    "ch2_05": {
+      "chapter": 2,
+      "type": "choice",
+      "bg": "bg_kitchen",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "姜茶快好了，还有什么要注意？",
+      "choices": [
+        {
+          "text": "盛出来放温，趁热喝但不烫口",
+          "next": "ch2_06",
+          "effects": { "care": 6, "trust": 4 },
+          "reply": "他试了试温度，刚好入口。"
+        },
+        {
+          "text": "加几块冰，凉得快一点",
+          "next": "ch2_06",
+          "effects": { "care": -5, "trust": -4 },
+          "reply": "冰块落进热茶里，发出细小的声响。"
+        },
+        {
+          "text": "端过去再说，烫不烫她自己试",
+          "next": "ch2_06",
+          "effects": { "care": 0, "trust": 0 },
+          "reply": "他端着杯子，脚步有点急。"
+        }
+      ]
+    },
+    "ch2_06": {
+      "chapter": 2,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "茶色琥珀，暖意顺着杯壁慢慢往上爬。他小心地撇去浮沫，尝了一小口。",
+      "next": "ch2_07"
+    },
+    "ch2_07": {
+      "chapter": 2,
+      "type": "choice",
+      "bg": "bg_kitchen",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "端过去之前，还该准备点什么？",
+      "choices": [
+        {
+          "text": "拿个热水袋，再用毛巾裹一层",
+          "next": "ch2_08",
+          "effects": { "care": 6, "trust": 4 },
+          "reply": "热水袋灌好，他用毛巾仔细裹了一层。"
+        },
+        {
+          "text": "只端茶过去，别的不急",
+          "next": "ch2_08",
+          "effects": { "care": 1, "trust": 1 },
+          "reply": "他端着茶，快步往门口走。"
+        },
+        {
+          "text": "顺手把电视声音开大",
+          "next": "ch2_08",
+          "effects": { "care": -3, "trust": -3 },
+          "reply": "客厅的电视声一下子盖过了雨声。"
+        }
+      ]
+    },
+    "ch2_08": {
+      "chapter": 2,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "晴晴裹着毯子走到厨房门口，扶着门框探进头来，鼻尖被暖气熏得微红。",
+      "next": "ch2_09"
+    },
+    "ch2_09": {
+      "chapter": 2,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "晴晴",
+      "portrait": "girl_normal",
+      "text": "好香啊……你什么时候学会的？",
+      "next": "ch3_01"
+    },
+
+    "ch3_01": {
+      "chapter": 3,
+      "type": "say",
+      "bg": "bg_convenience_store",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "便利店暖白的灯光下，小满推着购物篮站在货架前，清单在手机里列了一长串。",
+      "bgm": "bgm_daily",
+      "next": "ch3_02"
+    },
+    "ch3_02": {
+      "chapter": 3,
+      "type": "say",
+      "bg": "bg_convenience_store",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "手机里，晴晴说卫生巾快用完了，还发来了常用的牌子和长度。",
+      "next": "ch3_03"
+    },
+    "ch3_03": {
+      "chapter": 3,
+      "type": "say",
+      "bg": "bg_convenience_store",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "他照着牌子找到货架，拿得干脆利落，没有一丝犹豫。",
+      "next": "ch3_04"
+    },
+    "ch3_04": {
+      "chapter": 3,
+      "type": "say",
+      "bg": "bg_convenience_store",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "接下来是暖宝宝。他拿起一包，翻到背面，一行行看起说明。",
+      "next": "ch3_05"
+    },
+    "ch3_05": {
+      "chapter": 3,
+      "type": "choice",
+      "bg": "bg_convenience_store",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "暖宝宝怎么用，你心里有数吗？",
+      "choices": [
+        {
+          "text": "隔着衣服贴在小腹或后腰",
+          "next": "ch3_06",
+          "effects": { "care": 7, "trust": 5 },
+          "reply": "他把「请勿直接接触皮肤」看了两遍。"
+        },
+        {
+          "text": "直接贴在皮肤上，越热越舒服",
+          "next": "ch3_06",
+          "effects": { "care": -4, "trust": -3 },
+          "reply": "背面那行小字，他没留意。"
+        },
+        {
+          "text": "拿不准，那就先不买了",
+          "next": "ch3_06",
+          "effects": { "care": 1, "trust": 0 },
+          "reply": "他把暖宝宝放回了货架。"
+        }
+      ]
+    },
+    "ch3_06": {
+      "chapter": 3,
+      "type": "say",
+      "bg": "bg_convenience_store",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "走到药品区，货架上摆着好几种止痛药，旁边站着穿白大褂的药师。",
+      "next": "ch3_07"
+    },
+    "ch3_07": {
+      "chapter": 3,
+      "type": "choice",
+      "bg": "bg_convenience_store",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "止痛药要不要买？",
+      "choices": [
+        {
+          "text": "去问药师，按说明选合适的药",
+          "next": "ch3_08",
+          "effects": { "care": 7, "trust": 6 },
+          "reply": "药师讲清用法用量，他认真听完才点头。"
+        },
+        {
+          "text": "拿最贵的一盒，贵肯定好",
+          "next": "ch3_08",
+          "effects": { "care": 2, "trust": 0 },
+          "reply": "他抱着最贵的那盒，心里还是没底。"
+        },
+        {
+          "text": "是药三分毒，忍忍就过去了",
+          "next": "ch3_08",
+          "effects": { "care": -4, "trust": -3 },
+          "reply": "他把药放回去，觉得忍一忍就好。"
+        }
+      ]
+    },
+    "ch3_08": {
+      "chapter": 3,
+      "type": "say",
+      "bg": "bg_convenience_store",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "结账前，他走到饮料柜前，冷气扑面而来。",
+      "next": "ch3_09"
+    },
+    "ch3_09": {
+      "chapter": 3,
+      "type": "choice",
+      "bg": "bg_convenience_store",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "饮料柜里，你拿什么？",
+      "choices": [
+        {
+          "text": "拿一瓶温水或热饮",
+          "next": "ch3_10",
+          "effects": { "care": 6, "trust": 4 },
+          "reply": "温热的瓶子握在手里，很踏实。"
+        },
+        {
+          "text": "拿她平时爱喝的冰奶茶",
+          "next": "ch3_10",
+          "effects": { "care": -5, "trust": -3 },
+          "reply": "杯壁上的水珠，凉得让人皱眉。"
+        },
+        {
+          "text": "不拿了，家里有白开水",
+          "next": "ch3_10",
+          "effects": { "care": 0, "trust": 0 },
+          "reply": "他想起家里的水壶，就没再拿。"
+        }
+      ]
+    },
+    "ch3_10": {
+      "chapter": 3,
+      "type": "say",
+      "bg": "bg_convenience_store",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "提着袋子走出便利店，风里带着雨后的潮气，他把袋子往怀里拢了拢。",
+      "sfx": "sfx_door",
+      "next": "ch4_01"
+    },
+
+    "ch4_01": {
+      "chapter": 4,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "回到客厅，晴晴蜷在沙发上，怀里抱着暖水袋，电视开着却没人在看。",
+      "bgm": "bgm_warm",
+      "next": "ch4_02"
+    },
+    "ch4_02": {
+      "chapter": 4,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "晴晴",
+      "portrait": "girl_pain",
+      "text": "坐着比躺着舒服一点……就是还是坠坠地疼。",
+      "next": "ch4_03"
+    },
+    "ch4_03": {
+      "chapter": 4,
+      "type": "choice",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "你想帮她缓解一下，怎么做？",
+      "choices": [
+        { "text": "把热毛巾隔衣敷在她小腹上", "next": "ch4_04a", "effects": { "care": 7, "trust": 5 } },
+        { "text": "用手使劲揉，越用力越管用", "next": "ch4_04b", "effects": { "care": 1, "trust": 0 } },
+        { "text": "让她自己躺着，我去打游戏", "next": "ch4_04c", "effects": { "care": -6, "trust": -5 } }
+      ]
+    },
+    "ch4_04a": {
+      "chapter": 4,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "小满",
+      "portrait": "boy_smile",
+      "text": "温度刚好，敷一会儿应该会舒服些。",
+      "next": "ch4_05"
+    },
+    "ch4_04b": {
+      "chapter": 4,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "晴晴",
+      "portrait": "girl_pain",
+      "text": "轻、轻一点……这样有点疼。",
+      "next": "ch4_05"
+    },
+    "ch4_04c": {
+      "chapter": 4,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "他戴上耳机，客厅里安静得只剩雨声。",
+      "next": "ch4_05"
+    },
+    "ch4_05": {
+      "chapter": 4,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "窗外的雨又下了起来，细细地敲在玻璃上，客厅里安静得能听见呼吸。",
+      "sfx": "sfx_rain",
+      "bgm": "bgm_rain",
+      "next": "ch4_06"
+    },
+    "ch4_06": {
+      "chapter": 4,
+      "type": "choice",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "下午的时间，你想怎么陪她？",
+      "choices": [
+        {
+          "text": "问她想看电影还是听雨，陪她一起",
+          "next": "ch4_07",
+          "effects": { "care": 6, "trust": 5 },
+          "reply": "她选了老电影，声音调得很轻。"
+        },
+        {
+          "text": "电视放她爱看的，自己刷手机",
+          "next": "ch4_07",
+          "effects": { "care": 2, "trust": 0 },
+          "reply": "她看了一会儿，视线却落在窗外。"
+        },
+        {
+          "text": "念叨一句「你怎么这么娇气」",
+          "next": "ch4_07",
+          "effects": { "care": -5, "trust": -5 },
+          "reply": "她没说话，把毯子往上拉了拉。"
+        }
+      ]
+    },
+    "ch4_07": {
+      "chapter": 4,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "天色暗下来，雨声渐渐小了。她忽然轻声说，想出去透透气。",
+      "bgm": "bgm_warm",
+      "next": "ch4_08"
+    },
+    "ch4_08": {
+      "chapter": 4,
+      "type": "say",
+      "bg": "bg_balcony_night",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "阳台的风很轻，带着雨后的凉意。远处万家灯火一盏盏亮了起来。",
+      "bgm": "bgm_tender",
+      "next": "ch4_09"
+    },
+    "ch4_09": {
+      "chapter": 4,
+      "type": "say",
+      "bg": "bg_balcony_night",
+      "speaker": "晴晴",
+      "portrait": "girl_shy",
+      "text": "其实……每次那几天，我都不太想麻烦别人。",
+      "next": "ch4_10"
+    },
+    "ch4_10": {
+      "chapter": 4,
+      "type": "choice",
+      "bg": "bg_balcony_night",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "她低着头，声音很轻。你要怎么回？",
+      "choices": [
+        {
+          "text": "认真听完，说「以后可以麻烦我」",
+          "next": "ch4_11",
+          "effects": { "care": 6, "trust": 7 },
+          "reply": "她抬起头，眼睛在灯火里亮了一下。"
+        },
+        {
+          "text": "说「这有什么好麻烦的」，岔开话题",
+          "next": "ch4_11",
+          "effects": { "care": 2, "trust": 1 },
+          "reply": "她笑了笑，没再往下说。"
+        },
+        {
+          "text": "说「下次记得提前告诉我」",
+          "next": "ch4_11",
+          "effects": { "care": 0, "trust": -2 },
+          "reply": "她轻轻「嗯」了一声。"
+        }
+      ]
+    },
+    "ch4_11": {
+      "chapter": 4,
+      "type": "say",
+      "bg": "bg_balcony_night",
+      "speaker": "小满",
+      "portrait": "boy_smile",
+      "text": "以后那几天，我都想在。",
+      "sfx": "sfx_heart",
+      "next": "ch5_01"
+    },
+
+    "ch5_01": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "晚上，晴晴的气色好了许多，还主动说饿了，裹着毯子靠在沙发上。",
+      "bgm": "bgm_warm",
+      "next": "ch5_02"
+    },
+    "ch5_02": {
+      "chapter": 5,
+      "type": "choice",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "她问晚上吃什么，你提议？",
+      "choices": [
+        {
+          "text": "煮一锅清淡的热汤面，少油少辣",
+          "next": "ch5_03",
+          "effects": { "care": 6, "trust": 4 },
+          "reply": "热汤下肚，她的脸色又暖了几分。"
+        },
+        {
+          "text": "点麻辣火锅，好好犒劳一下",
+          "next": "ch5_03",
+          "effects": { "care": -4, "trust": -2 },
+          "reply": "她看着红油，犹豫着没动筷子。"
+        },
+        {
+          "text": "随便吃点零食对付一下",
+          "next": "ch5_03",
+          "effects": { "care": 0, "trust": -1 },
+          "reply": "她拆开一包薯片，又放下了。"
+        }
+      ]
+    },
+    "ch5_03": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "晴晴",
+      "portrait": "girl_shy",
+      "text": "今天……谢谢你。下次那几天，你还会来吗？",
+      "next": "ch5_04"
+    },
+    "ch5_04": {
+      "chapter": 5,
+      "type": "choice",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "你看着她，认真地回答？",
+      "choices": [
+        { "text": "会，而且下次我想做得更好", "next": "ch5_05a", "effects": { "care": 8, "trust": 6 } },
+        { "text": "会啊，下次可能还是会手忙脚乱", "next": "ch5_05b", "effects": { "care": 5, "trust": 4 } },
+        { "text": "到时候看情况吧", "next": "ch5_05c", "effects": { "care": -4, "trust": -4 } }
+      ]
+    },
+    "ch5_05a": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "小满",
+      "portrait": "boy_smile",
+      "text": "我记了笔记，下次一定比今天更好。",
+      "next": "ch5_06"
+    },
+    "ch5_05b": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "小满",
+      "portrait": "boy_smile",
+      "text": "手忙脚乱也没关系，反正我会在。",
+      "next": "ch5_06"
+    },
+    "ch5_05c": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "小满",
+      "portrait": "boy_normal",
+      "text": "到时候……看情况吧。",
+      "next": "ch5_06"
+    },
+    "ch5_06": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_street_evening",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "傍晚的街道亮起暖黄路灯，晚霞还没褪尽，两人并肩慢慢走着。",
+      "bgm": "bgm_ending",
+      "next": "ch5_07"
+    },
+    "ch5_07": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_street_evening",
+      "speaker": "晴晴",
+      "portrait": "girl_smile",
+      "text": "今天，其实一点都不难熬。",
+      "next": "ch5_08"
+    },
+    "ch5_08": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_street_evening",
+      "speaker": "小满",
+      "portrait": "boy_smile",
+      "text": "那几天，有我。",
+      "next": "gate_final"
+    },
+
+    "gate_final": {
+      "chapter": 5,
+      "type": "ending_gate",
+      "rules": [
+        { "if": { "careMin": 70, "trustMin": 60 }, "next": "end_gentle_01" },
+        { "if": { "careMin": 50, "trustMin": 40 }, "next": "end_sincere_01" },
+        { "if": { "careMin": 30 }, "next": "end_learning_01" }
+      ],
+      "default": "end_chaos_01"
+    },
+
+    "end_gentle_01": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_balcony_night",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "晚霞把天边染成温柔的橘色，风里还有雨后的清甜。阳台上的灯亮了。",
+      "bgm": "bgm_tender",
+      "next": "end_gentle_02"
+    },
+    "end_gentle_02": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_balcony_night",
+      "speaker": "晴晴",
+      "portrait": "girl_touched",
+      "text": "以前那几天，我都是自己熬过去的。",
+      "next": "end_gentle_03"
+    },
+    "end_gentle_03": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_balcony_night",
+      "speaker": "小满",
+      "portrait": "boy_smile",
+      "text": "以后不用一个人熬了。",
+      "next": "end_gentle_04"
+    },
+    "end_gentle_04": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_balcony_night",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "她轻轻靠在他肩上，发梢蹭着他的手臂，像是把整个傍晚都交给了这一刻。",
+      "next": "end_gentle_05"
+    },
+    "end_gentle_05": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_balcony_night",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "他想起清晨那条消息，幸好自己没有只回一句多喝热水，而是真的走了过来。",
+      "next": "end_gentle"
+    },
+    "end_gentle": {
+      "chapter": 5,
+      "type": "ending",
+      "endingId": "end_gentle",
+      "bg": "bg_balcony_night",
+      "text": "「那几天，有我。」他轻声说。她笑着点了点头，把他的手握得更紧了些。",
+      "next": null
+    },
+
+    "end_sincere_01": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "第二天一早，小满又钻进厨房，说想再试一次姜茶，这次还摊开了笔记本。",
+      "bgm": "bgm_warm",
+      "next": "end_sincere_02"
+    },
+    "end_sincere_02": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "这一次，姜切得歪歪扭扭，糖也放多了，锅边还溅出一小圈焦糖色。",
+      "next": "end_sincere_03"
+    },
+    "end_sincere_03": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "晴晴",
+      "portrait": "girl_smile",
+      "text": "有点甜，不过……比昨天好喝。",
+      "next": "end_sincere_04"
+    },
+    "end_sincere_04": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "小满",
+      "portrait": "boy_panic",
+      "text": "真的吗？我还怕又搞砸了。",
+      "next": "end_sincere_05"
+    },
+    "end_sincere_05": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_kitchen",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "她捧着杯子笑出了声，厨房里都是姜和糖的味道，窗外阳光正好。",
+      "next": "end_sincere"
+    },
+    "end_sincere": {
+      "chapter": 5,
+      "type": "ending",
+      "endingId": "end_sincere",
+      "bg": "bg_kitchen",
+      "text": "不完美，但他把一整天都认真地放在了这里。",
+      "next": null
+    },
+
+    "end_learning_01": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "送走晴晴后，小满坐在沙发上，翻开手机，回想着今天手忙脚乱的每一幕。",
+      "bgm": "bgm_warm",
+      "next": "end_learning_02"
+    },
+    "end_learning_02": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "搜索框里，他一个字一个字敲下「经期照顾小贴士」，认真地往下翻。",
+      "sfx": "sfx_click",
+      "next": "end_learning_03"
+    },
+    "end_learning_03": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "小满",
+      "portrait": "boy_normal",
+      "text": "原来暖宝宝要隔衣贴，原来热敷也有讲究，原来止痛药要先问清楚。",
+      "next": "end_learning_04"
+    },
+    "end_learning_04": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "他把要点一条条记进备忘录，像在准备一场重要的考试，还画了重点。",
+      "sfx": "sfx_page",
+      "next": "end_learning_05"
+    },
+    "end_learning_05": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "手机亮了，是晴晴发来的消息：「今天谢谢你，明天见。」",
+      "next": "end_learning"
+    },
+    "end_learning": {
+      "chapter": 5,
+      "type": "ending",
+      "endingId": "end_learning",
+      "bg": "bg_living_room",
+      "text": "他回了一句：「下次，我会做得更好。」",
+      "next": null
+    },
+
+    "end_chaos_01": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "一整天，小满都在客厅和房间之间来回打转，脚上还穿着一只拖鞋。",
+      "bgm": "bgm_daily",
+      "next": "end_chaos_02"
+    },
+    "end_chaos_02": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "姜茶煮糊了，暖宝宝贴反了，伞也忘在了她家，连手机都差点弄丢。",
+      "next": "end_chaos_03"
+    },
+    "end_chaos_03": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "小满",
+      "portrait": "boy_panic",
+      "text": "对不起对不起，我是不是越帮越忙？",
+      "next": "end_chaos_04"
+    },
+    "end_chaos_04": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "晴晴",
+      "portrait": "girl_angry",
+      "text": "你呀……下次能不能先问问再动手？",
+      "next": "end_chaos_05"
+    },
+    "end_chaos_05": {
+      "chapter": 5,
+      "type": "say",
+      "bg": "bg_living_room",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "她嘴上抱怨着，却忍不住笑出了声，把怀里的毯子分了一半给他。",
+      "next": "end_chaos"
+    },
+    "end_chaos": {
+      "chapter": 5,
+      "type": "ending",
+      "endingId": "end_chaos",
+      "bg": "bg_living_room",
+      "text": "也许笨手笨脚，但至少，他今天没有缺席。",
+      "next": null
+    }
+  }
+}

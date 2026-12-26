@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.scratch/
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地生成的中间产物
+scripts/audio/node_modules/
+scripts/audio/package-lock.json
+
+# 原始大图（体积大，Web 成品已压缩在 public/assets/ 中）
+assets/art/

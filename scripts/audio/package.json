@@ -1,0 +1,20 @@
+{
+  "name": "bgtcg-audio",
+  "version": "1.0.0",
+  "scripts": {
+    "generate": "node generate.cjs",
+    "verify": "node verify.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": "《那几天，有我》BGM/SFX 生成与验证脚本",
+  "dependencies": {
+    "lamejs": "^1.2.1"
+  },
+  "devDependencies": {
+    "mpg123-decoder": "^1.0.3"
+  },
+  "private": true
+}

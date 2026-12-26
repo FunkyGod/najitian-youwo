@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "title": "那几天，有我",
+    "subtitle": "Some Days, With You",
+    "version": "fallback",
+    "start": "ch1_01",
+    "chapters": [
+      { "id": 1, "title": "第一章 · 雨天的开始", "subtitle": "正式剧本就位前的最小可玩样例" }
+    ]
+  },
+  "stats": {
+    "care": { "label": "关心值", "initial": 0 },
+    "trust": { "label": "信任值", "initial": 0 }
+  },
+  "endings": {
+    "end_gentle": {
+      "title": "满分男友 · 温柔守护",
+      "cg": "cg_ending_1",
+      "desc": "你把每一件小事都放在了心上，她靠着你的肩膀，觉得那几天也没那么难熬。"
+    },
+    "end_sincere": {
+      "title": "笨拙但真诚",
+      "cg": "cg_ending_2",
+      "desc": "你做得不算完美，但那份认真她全都看在眼里，暖意在两个人之间慢慢散开。"
+    },
+    "end_learning": {
+      "title": "渐入佳境",
+      "cg": "cg_ending_3",
+      "desc": "从手忙脚乱到慢慢上手，你开始明白，照顾一个人需要的是耐心和学习。"
+    },
+    "end_chaos": {
+      "title": "手忙脚乱",
+      "cg": "cg_ending_4",
+      "desc": "这一回你确实有点狼狈，但她被你的样子逗笑了。下次，一定会更好。"
+    }
+  },
+  "nodes": {
+    "ch1_01": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_bedroom_boy",
+      "speaker": "旁白",
+      "portrait": null,
+      "text": "清晨的雨声里，手机轻轻震了一下。是晴晴发来的消息。",
+      "next": "ch1_02"
+    },
+    "ch1_02": {
+      "chapter": 1,
+      "type": "choice",
+      "bg": "bg_bedroom_boy",
+      "text": "晴晴说她肚子疼。你要怎么回应？",
+      "choices": [
+        { "text": "先问清楚她哪里不舒服", "next": "ch1_03", "effects": { "care": 70, "trust": 60 } },
+        { "text": "直接说：我马上过来", "next": "ch1_03", "effects": { "care": 55, "trust": 45 } },
+        { "text": "回一句「多喝热水」", "next": "ch1_03", "effects": { "care": 30, "trust": 0 } }
+      ]
+    },
+    "ch1_03": {
+      "chapter": 1,
+      "type": "say",
+      "bg": "bg_bedroom_girl",
+      "speaker": "晴晴",
+      "portrait": "girl_pain",
+      "text": "有你在，好像没那么难受了。",
+      "next": "ch1_04"
+    },
+    "ch1_04": {
+      "chapter": 1,
+      "type": "choice",
+      "bg": "bg_bedroom_girl",
+      "text": "接下来，你打算怎么做？",
+      "choices": [
+        { "text": "再陪她一会儿", "next": "gate_final", "effects": { "care": 5, "trust": 5 }, "flags": ["stayed"] },
+        { "text": "有点累了，先歇歇", "next": "gate_final", "effects": { "care": -5, "trust": -5 } },
+        { "text": "忘了还要照顾她", "next": "gate_final", "effects": { "care": -5, "trust": -5 } }
+      ]
+    },
+    "gate_final": {
+      "chapter": 1,
+      "type": "ending_gate",
+      "rules": [
+        { "if": { "careMin": 70, "trustMin": 60 }, "next": "end_gentle" },
+        { "if": { "careMin": 50, "trustMin": 40 }, "next": "end_sincere" },
+        { "if": { "careMin": 30 }, "next": "end_learning" }
+      ],
+      "default": "end_chaos"
+    },
+    "end_gentle": {
+      "chapter": 1,
+      "type": "ending",
+      "endingId": "end_gentle",
+      "bg": "bg_balcony_night",
+      "text": "晚霞落在阳台上，她轻轻靠住了你的肩膀。",
+      "next": null
+    },
+    "end_sincere": {
+      "chapter": 1,
+      "type": "ending",
+      "endingId": "end_sincere",
+      "bg": "bg_kitchen",
+      "text": "姜茶的味道有点怪，但你们都笑了。",
+      "next": null
+    },
+    "end_learning": {
+      "chapter": 1,
+      "type": "ending",
+      "endingId": "end_learning",
+      "bg": "bg_living_room",
+      "text": "你记下了每一条照顾她的小贴士。",
+      "next": null
+    },
+    "end_chaos": {
+      "chapter": 1,
+      "type": "ending",
+      "endingId": "end_chaos",
+      "bg": "bg_living_room",
+      "text": "毯子和暖宝宝掉了一地，她被你的样子逗笑。",
+      "next": null
+    }
+  }
+}

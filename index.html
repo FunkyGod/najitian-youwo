@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F5EBDC" />
+    <meta name="description" content="《那几天，有我》——竖屏图文剧情 + 选择分支 H5 游戏。温暖、日常、真诚。" />
+    <meta name="format-detection" content="telephone=no" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%9B%3C/text%3E%3C/svg%3E"
+    />
+    <title>那几天，有我</title>
+  </head>
+  <body>
+    <div id="landscape-hint" class="landscape-hint" aria-hidden="true">
+      <div class="landscape-hint__icon">📱</div>
+      <p>请将手机竖屏使用</p>
+      <p class="landscape-hint__sub">Some Days, With You</p>
+    </div>
+
+    <div id="app" class="app">
+      <main id="stage" class="stage" role="application" aria-label="那几天，有我">
+        <!-- 背景层：双缓冲 crossfade -->
+        <div class="bg-layer" id="bg-layer" aria-hidden="true">
+          <div class="bg-img" id="bg-a"></div>
+          <div class="bg-img" id="bg-b"></div>
+          <div class="bg-loading" id="bg-loading"></div>
+        </div>
+
+        <!-- 立绘层 -->
+        <div class="portrait-layer" id="portrait-layer" aria-hidden="true">
+          <img id="portrait" class="portrait" alt="" draggable="false" />
+        </div>
+
+        <!-- 渐暗遮罩 -->
+        <div class="shade" aria-hidden="true"></div>
+
+        <!-- 顶部状态 -->
+        <header class="hud" id="hud" hidden>
+          <div class="hud__chapter" id="chapter-label"></div>
+          <div class="hud__right">
+            <button class="icon-btn" id="menu-btn" type="button" aria-label="打开菜单" aria-haspopup="dialog">
+              ☰
+            </button>
+          </div>
+        </header>
+
+        <!-- 数值面板（默认隐藏） -->
+        <aside class="stats" id="stats-panel" aria-label="当前数值" hidden>
+          <div class="stat-row stat-row--care">
+            <div class="stat-row__head">
+              <span id="stat-care-label">关心值</span>
+              <strong id="stat-care-value">0</strong>
+            </div>
+            <div class="stat-row__bar"><div class="stat-row__fill" id="stat-care-fill"></div></div>
+          </div>
+          <div class="stat-row stat-row--trust">
+            <div class="stat-row__head">
+              <span id="stat-trust-label">信任值</span>
+              <strong id="stat-trust-value">0</strong>
+            </div>
+            <div class="stat-row__bar"><div class="stat-row__fill" id="stat-trust-fill"></div></div>
+          </div>
+        </aside>
+
+        <!-- 底部区域：选项在上、对话框在下 -->
+        <div class="bottom-area" id="bottom-area">
+          <div class="choices" id="choices" role="group" aria-label="选项" hidden></div>
+          <section class="dialogue hidden" id="dialogue" aria-live="polite">
+            <div class="dialogue__speaker" id="speaker"></div>
+            <div class="dialogue__text" id="dialogue-text"></div>
+            <div class="dialogue__next" id="next-indicator" aria-hidden="true">▾</div>
+          </section>
+        </div>
+
+        <!-- 章节标题卡 -->
+        <div class="chapter-card" id="chapter-card" role="presentation" hidden>
+          <div class="chapter-card__eyebrow" id="chapter-card-eyebrow"></div>
+          <div class="chapter-card__line"></div>
+          <h2 class="chapter-card__title" id="chapter-card-title"></h2>
+          <p class="chapter-card__subtitle" id="chapter-card-subtitle"></p>
+          <div class="chapter-card__line"></div>
+          <div class="chapter-card__hint">轻触继续</div>
+        </div>
+
+        <!-- 结局层 -->
+        <section class="ending-layer" id="ending-layer" aria-label="结局" hidden></section>
+
+        <!-- 标题页 -->
+        <section class="title-screen" id="title-screen" aria-label="标题页" hidden></section>
+
+        <!-- 结局图鉴 -->
+        <section class="gallery-screen" id="gallery-screen" aria-label="结局图鉴" hidden></section>
+
+        <!-- 菜单面板 -->
+        <div class="menu-sheet" id="menu-sheet" role="dialog" aria-modal="true" aria-label="菜单" hidden></div>
+
+        <!-- 轻提示 -->
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
