@@ -4,6 +4,18 @@
 
 纯前端静态站：Vite + TypeScript + 原生 DOM/CSS（无框架），无后端、无登录，手机竖屏即点即玩。
 
+## 在线试玩与源码
+
+- 在线试玩（H5 竖屏）：https://najitian.funkygod.vip
+- 源码（MIT）：https://github.com/FunkyGod/najitian-youwo
+- 发布记录与验收：`docs/PUBLISHING.md`
+
+### 实机截图
+
+| 标题页 | 选择分支 | 结局 | 图鉴 |
+|---|---|---|---|
+| ![标题页](docs/screenshots/01-title.png) | ![选择分支](docs/screenshots/03-story.png) | ![结局](docs/screenshots/04-ending.png) | ![图鉴](docs/screenshots/05-gallery.png) |
+
 ## 玩法
 
 - 点击 / 触摸屏幕任意处推进剧情；台词逐字显示，打字中点击立即显示全文。
@@ -106,14 +118,17 @@ npm run test:e2e     # 可选：390×844 视口走一条路径到结局，无 co
 
 纯静态站点，`npm run build` 后把 `dist/` 部署到任意静态托管即可。
 
-**Cloudflare Pages**（目标环境）：
+**Cloudflare Pages**（已上线 https://najitian.funkygod.vip ）：
 
+- 项目 `najitian-youwo`，连接 GitHub `FunkyGod/najitian-youwo` 的 `main` 分支自动构建
 - 构建命令：`npm run build`
 - 输出目录：`dist`
-- 环境变量：无（Node 22）
+- 环境变量：`NODE_VERSION=22`
+- 自定义域：`najitian.funkygod.vip`（CNAME → `najitian-youwo.pages.dev`，proxied）
 - `vite.config.ts` 使用 `base: './'`，可部署在根路径或任意子路径；无前端路由，不需要 SPA 回退规则。
+- 线上冒烟：`node scripts/live-check.mjs [url]`
 
-部署完成后将访问地址写入 `docs/PUBLISHING.md`（由发布负责人维护）。
+发布记录见 `docs/PUBLISHING.md`。
 
 ## 调试与无障碍
 
