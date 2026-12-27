@@ -94,3 +94,7 @@
 - 抖音小站：task `7723752436023823144` 仍处理成功/已投稿（v0.0.1）。
 - TapTap Play、TapTap 开发者平台（1217976）、Cloudflare Pages（najitian.funkygod.vip）均 HTTP 200；B站 Toy：`toy_status` 仍 `logged_in=false`。
 - 至此《那几天，有我》主要平台均已上线/发布；仅抖音小站待审核结果、B站 Toy 等官方白名单资格。
+
+### 2026-12-27 21:00（北京时间）回查
+
+- 各平台无变化：小红书已发布，抖音已投稿，TapTap 双端/Cloudflare/GitHub 均正常；B站 Toy 不发布。
