@@ -11,3 +11,6 @@ scripts/audio/package-lock.json
 
 # 原始大图（体积大，Web 成品已压缩在 public/assets/ 中）
 assets/art/
+
+# 各平台适配产物（本地发布包与素材，体积较大，不入 Git）
+publish/

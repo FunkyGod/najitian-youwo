@@ -8,10 +8,21 @@ import { ENDING_ORDER } from '../engine/types';
 import { Typewriter } from './typewriter';
 
 const BASE = import.meta.env.BASE_URL || './';
-export const PLACEHOLDER_URL = `${BASE}assets/placeholder.jpg`;
+
+declare const __IMG_EXT__: string | undefined;
+
+/** 适配包可通过构建期 __IMG_EXT__='webp' 或 window.__IMG_EXT__='webp' 切换为 WebP 图片资源（默认保持 jpg/png） */
+function imageExt(fallback: string): string {
+  if (typeof __IMG_EXT__ === 'string' && __IMG_EXT__) return __IMG_EXT__;
+  const override = typeof window !== 'undefined' ? (window as unknown as { __IMG_EXT__?: string }).__IMG_EXT__ : undefined;
+  return override || fallback;
+}
+
+export const PLACEHOLDER_URL = `${BASE}assets/placeholder.${imageExt('jpg')}`;
 
 export function assetUrl(kind: 'bg' | 'char' | 'cg' | 'audio', key: string, ext: string): string {
-  return `${BASE}assets/${kind}/${key}.${ext}`;
+  const finalExt = kind === 'audio' ? ext : imageExt(ext);
+  return `${BASE}assets/${kind}/${key}.${finalExt}`;
 }
 
 function byId<T extends HTMLElement>(id: string): T {
