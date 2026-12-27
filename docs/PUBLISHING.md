@@ -80,3 +80,10 @@
 3. **B站 Toy**：需等待账号「猫咪不吃愚」的 Toy CLI 白名单/资格审核通过；包与封面已备好并通过预检，本次未重复授权/登录/上传。
 4. **TapTap Play / TapTap 开发者平台 / Cloudflare Pages / GitHub**：均已上线/可访问，无需用户操作。
 5. 内容主题为经期关怀/情侣日常温暖向剧情，简介、推荐语与开发者的话均按健康、得体表述填写；无登录、无内购、无联网依赖、无第三方 SDK；抖音与 TapTap 的 AI 声明均如实填写（游戏内不提供 AIGC 服务）。
+
+### 2026-12-27 15:00（北京时间）回查
+
+- 小红书小工具：appId `6b307e1a27bb4e001598ec18` 仍 v1.0.0 status=1「审核中」，rejectReason 为空。
+- 抖音小站：task `7723752436023823144` 仍处理成功/已投稿（v0.0.1），无新增驳回或异常。
+- TapTap Play、TapTap 开发者平台（1217976）、Cloudflare Pages（najitian.funkygod.vip）、GitHub 均正常（HTTP 200）。
+- B站 Toy：`toy_status` 仍 `logged_in=false`，待官方白名单资格。
