@@ -25,6 +25,11 @@ import {
 import { loadSave, writeSave } from './engine/save';
 import { AudioManager } from './ui/audio';
 import { Stage } from './ui/stage';
+import {
+  TITLE_EXTRA_ENABLED,
+  activateTitleExtra,
+  getTitleExtraInfo,
+} from './ui/extraFeature';
 
 type Mode =
   | 'boot'
@@ -191,18 +196,28 @@ class GameApp {
     const canContinue = !!restored && isResumableNode(this.story, restored.nodeId);
     const unlocked = this.state.unlockedEndings;
 
+    const extra = TITLE_EXTRA_ENABLED ? getTitleExtraInfo() : null;
     this.stage.showTitle(
       {
         canContinue,
         unlockedCount: unlocked.length,
         totalEndings: Object.keys(this.story.endings).length,
+        ...(extra ? { extra } : {}),
       },
       {
         onStart: () => this.startNewGame(),
         onContinue: () => this.continueGame(),
         onGallery: () => this.openGallery(),
+        ...(extra ? { onExtra: () => void this.handleTitleExtra() } : {}),
       },
     );
+  }
+
+  /** 可选附加入口：失败/取消/无 SDK 均只提示，不阻断主线。 */
+  private async handleTitleExtra(): Promise<void> {
+    const result = await activateTitleExtra();
+    if (result.message) this.stage.showToast(result.message);
+    if (result.changed && this.mode === 'title') this.showTitle();
   }
 
   private startNewGame(): void {

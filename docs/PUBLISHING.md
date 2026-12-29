@@ -106,3 +106,17 @@
 ### 2026-12-28 18:00（北京时间）回查
 
 - 《那几天，有我》各平台无变化：小红书已发布，抖音已投稿，TapTap 双端/Cloudflare/GitHub 均正常；B站 Toy 不发布。
+
+### 2026-12-29 TapTap 开发者平台：可选激励视频广告接入（V-20261229 审核中）
+
+- **当前状态**：app `1217976` 新草稿版本 `V-20261229`（数字 `version_id` / `audit_id` `1639274`，基于线上 `V-20261227` 创建）已提交审核，读回 `status=reviewing`（审核中），发布方式 `immediate`（过审后自动上线）。线上仍为 `V-20261227`（`1602315`），**尚未上线广告版本，不代表已有广告收益**。
+- **小游戏广告开关**：`miniapp_ad_enabled` 草稿原值 `false` → `true`（`save-changes` dry-run 后 `--yes`，`updated_fields: ["miniapp_ad_enabled"]`，`stale: []`），包体模块 `revision=1639274` 回读 `current_value="true"`、`filled=true`；提审后再次回读仍为 `true`。
+- **广告配置**：`game-service ad-config get` 与 `development integrate ads --check` 均为 `status=active`、`selected_space_id=1065042`（竖屏），广告位 `1065042`（竖屏）/ `1065044`（横屏）；app 状态 `online`、`package_type=h5`、`miniapp_id=tapmcwomepn4vpp1cl`。
+- **H5 新包**：`publish/taptap-platform/najitian-youwo-h5.zip`，大小 `5,974,104 B`，sha256 `b9a73b7f587c878d4ade1efc2bb19727e92e53a58d3e1352278f38d8643c1fbd`，40 条目，根目录唯一 `najitian-youwo/`，`archive_preflight` 无 violations/warnings；上传回执 `h5VersionId=1055706`、`h5PackageId=418690`、`artifactId=474057`、`screenOrientation=1`。新草稿主包槽位已绑定 `1055706`（原槽位 `1003662`；旧版包目录/ZIP 备份在 `publish/taptap-platform/najitian-youwo-V-20261227.bak/` 与 `najitian-youwo-h5-V-20261227.zip`）。
+- **真实广告 SDK 代码进包**：仅 TapTap 开发者平台 H5 包启用了 `src/ui/taptapAd.ts` / `src/ui/extraFeatureTapTap.ts`；包内 JS 实际包含 `tap.createRewardedVideoAd`、广告位 `1065042`、`orientation: 'portrait'`、`onClose` 判定 `isEnded === true` 才发奖，以及 `onLoad/onClose/onError` 错误码归一化（`Number(errCode ?? errno)`，Android/PC 与 iOS 字符串错误码兼容）。入口为标题页玩家主动点击的「看视频 · 领今日暖心贴士（可选）」每日小福利（每日一次暖心贴士，仅本地 localStorage 记录，不修改关卡数值/结局/存档）。不自动弹广告、不阻断主线，提前关闭/加载失败/无 SDK 均只提示并保持可正常游玩。
+- **其它平台保持原样**：默认 `vite.config.ts` 将 `__TAPTAP_ADS__` 固定为 `false`，默认构建与 TapTap Play 包（`publish/taptap-play`）不包含 `createRewardedVideoAd`、`1065042` 或任何广告文案/入口；`dist` 默认构建 grep 检查 0 命中。
+- **本地验证**（390×844 无头 Chrome，脚本 `tools/verify-taptap-ads.mjs`，结果 `publish/taptap-platform/ads-local-verify.json`）：①无 SDK：toast「当前暂无可播放的激励视频，不影响正常游玩」、主流程可进入章节/对话、0 console error；②模拟完整观看 `isEnded:true`：传入 `{adUnitId:"1065042",orientation:"portrait"}`，展示贴士并写入每日已领取，刷新后按钮变为「今日暖心贴士已领取」；③模拟提前关闭 `isEnded:false`：提示未完整观看、未发奖、未写 localStorage；④模拟 `load()` 拒绝（errno 1004）：平滑降级提示、未发奖、0 console error。
+- **预检与提审回执**：`prepare-review-snapshot` `status=ready`、`changes=[]`、`warnings=[]`；`precheck-review`（`release_schedule={"kind":"immediate"}`）`ok=true`、`preaudit_status=passed`、`blockers=[]`、`warnings=[]`；`submit-review --yes` 成功，`version_id=1639274`、`audit_id=1639274`、`status=reviewing`；`get-version` 读回 `V-20261229` `status=reviewing`、`version_id=1639274`，日志含 `draft_created` + `review_submitted`。回执均在 `publish/taptap-platform/receipts/ad-*.json`。
+- **发布说明**：本次版本新增「标题页可选激励视频每日暖心贴士」（仅 TapTap 平台版；观看完整激励视频领取当日小贴士，免费游玩不受影响，不强制、不阻断）；游戏简介/开发者的话/素材/资质等既有冻结资料未改动（草稿继承 `V-20261227`，`prepare-review-snapshot changes=[]`）；H5 平台无独立版本更新说明字段，发布说明记录于本文件。
+- **基线保护**：`npm test` 49/49 通过；`npm run check:story` 通过（82 节点/4 结局，0 错误 2 条原警告）；`npm run build` 默认构建通过且不含广告代码；`npm run test:e2e` 全部通过（0 console error）。TapTap Play、小红书、抖音、B站 Toy 产物未改动。
+- **后续**：等待 TapTap 审核结果；过审自动上线后需再核对线上包版本与广告实际展示/收益数据（以平台审核与数据后台为准，当前未上线不称有收益）。

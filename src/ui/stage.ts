@@ -62,12 +62,15 @@ export interface TitleInfo {
   canContinue: boolean;
   unlockedCount: number;
   totalEndings: number;
+  /** 可选附加入口（默认构建为空） */
+  extra?: { label: string; note?: string };
 }
 
 export interface TitleHandlers {
   onStart: () => void;
   onContinue: () => void;
   onGallery: () => void;
+  onExtra?: () => void;
 }
 
 export interface EndingHandlers {
@@ -508,7 +511,15 @@ export class Stage {
       actions.appendChild(makeButton('继续游戏', 'btn btn--ghost btn--block', handlers.onContinue));
     }
     actions.appendChild(makeButton('结局图鉴', 'btn btn--ghost btn--block', handlers.onGallery));
+    if (info.extra && handlers.onExtra) {
+      actions.appendChild(
+        makeButton(info.extra.label, 'btn btn--ghost btn--block title-screen__extra-btn', handlers.onExtra),
+      );
+    }
     bottom.appendChild(actions);
+    if (info.extra?.note) {
+      bottom.appendChild(create('p', 'title-screen__extra-note', info.extra.note));
+    }
     bottom.appendChild(
       create(
         'div',
